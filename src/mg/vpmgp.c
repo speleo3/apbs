@@ -139,7 +139,10 @@ value: %g \n", thee->errtol);
     thee->mgkey = 0;
     thee->nu1 = 2;
     thee->nu2 = 2;
+    /* Operator-based prolongation by default; "mgprol trilinear" in the
+     * ELEC block restores the previous trilinear interpolation. */
     thee->mgprol = 1;
+    if (mgparm->setmgprol) thee->mgprol = mgparm->mgprol;
     thee->mgdisc = 0;
     thee->omegal = 19.4e-1;
     thee->omegan = 9.0e-1;
